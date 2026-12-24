@@ -1,0 +1,66 @@
+{{- /* Theme code block, plus: a language guess for fences that name none, and
+       terminal sessions coloured line by line (prompt, command, output). */ -}}
+{{- $title := or .Attributes.title "" -}}
+{{- $code := strings.TrimRight "\n\t " .Inner -}}
+{{- $prompt := `^(\s*(?:[A-Za-z][\w ]* : ?)?(?:\([\w-]+\): ?)?(?:[\w.-]+:)?(?:[~/][^\s#$]*(?: [\w.-]+)?)?[#$])(\s+\S.*)$` -}}
+{{- $real := `(?m)^\s*(?:(?:[A-Za-z][\w ]* : ?)?(?:\([\w-]+\): ?)?(?:[\w.-]+:)?[~/][^\s#$]*(?: [\w.-]+)?[#$]|\$)\s+\S` -}}
+{{- $lang := .Type -}}
+{{- if not $lang -}}
+  {{- $lang = "text" -}}
+  {{- $rules := slice
+    (slice "session" $real)
+    (slice "yaml" `^\s*---\s*\n`)
+    (slice "go-html-template" `\{\{-? ?(?:define|range|if) `)
+    (slice "apacheconf" `(?m)^\s*<(?:VirtualHost|Directory|Location)`)
+    (slice "nginx" `(?m)^\s*(?:server|upstream \S+|location [^{]+) \{`)
+    (slice "terraform" `(?m)^\s*(?:terraform \{|(?:resource|provider|variable|data|module) ")`)
+    (slice "docker" `(?m)^FROM \S+`)
+    (slice "html" `(?i)^\s*<(?:!doctype|html|div|p)`)
+    (slice "json" `^\s*[\[{]\s*"`)
+    (slice "ini" `(?m)^\s*\[[\w .:-]+\]\s*$`)
+    (slice "python" `(?m)^[A-Z][A-Z_]+ = `)
+    (slice "bash" `(?m)^[A-Z][A-Z_]+=`)
+    (slice "yaml" `(?m)^(?:---\s*$|\s*(?:- )?[\w.-]+:(?:\s|$))`)
+    (slice "bash" `(?m)^\s*(?:sudo|apt|cd|export|curl|git|nano|vim) `)
+    (slice "ini" `(?m)^#`)
+  -}}
+  {{- range $rules -}}
+    {{- if findRE (index . 1) $code 1 -}}{{- $lang = index . 0 -}}{{- break -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $names := dict "session" "terminal" "go-html-template" "template" "apacheconf" "apache" "txt" "text" "ini" "config" -}}
+<div class="highlight-wrapper" data-lang="{{ $lang }}" data-label="{{ index $names $lang | default $lang }}">
+  {{- with $title -}}<div class="codeblock-title">{{- . -}}</div>{{- end -}}
+  {{- if eq $lang "session" -}}
+    {{- $more := false -}}
+    {{- $file := false -}}{{- /* lines after nano/vim are what goes in that file: copied too */ -}}
+    <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-session" data-lang="session">
+    {{- range $i, $line := split $code "\n" -}}
+      {{- if $i }}{{ "\n" }}{{ end -}}
+      {{- $m := findRESubmatch $prompt $line 1 -}}
+      {{- $cmd := "" -}}
+      {{- if findRE `^\s*#(\s|$)` $line 1 -}}
+        <span class="c1{{ if $file }} cl{{ end }}">{{ $line }}</span>
+      {{- else if $m -}}
+        <span class="gp">{{ index $m 0 1 }}</span>
+        {{- $cmd = index $m 0 2 -}}
+      {{- else if $more -}}
+        {{- $cmd = $line -}}
+      {{- else -}}
+        <span class="go{{ if $file }} cl{{ end }}">{{ $line }}</span>
+      {{- end -}}
+      {{- if $cmd -}}
+        {{- $file = gt (len (findRE `(?:^|\s)(?:nano|vim?|crontab -e)(?:\s|$)` $cmd 1)) 0 -}}
+        {{- $pad := index (findRE `^\s*` $cmd 1) 0 -}}
+        {{- $pad -}}
+        {{- $h := transform.Highlight (strings.TrimPrefix $pad $cmd) "bash" "hl_inline=true" -}}
+        {{- /* .cl marks what the copy button takes: commands only */ -}}
+        <span class="cl">{{- $h | replaceRE `^\s*<code[^>]*>` "" | replaceRE `</code>\s*$` "" | strings.TrimRight "\n" | replaceRE `^((?:sudo )?[\w./-]+)` `<span class="sh">$1</span>` | safeHTML -}}</span>
+      {{- end -}}
+      {{- $more = and $cmd (hasSuffix (strings.TrimRight " " $line) "\\") -}}
+    {{- end -}}
+    </code></pre></div>
+  {{- else -}}
+    {{- transform.Highlight .Inner $lang .Options -}}
+  {{- end -}}
+</div>

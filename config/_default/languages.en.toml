@@ -1,0 +1,18 @@
+locale = "en"
+label = "English"
+weight = 1
+title = "rifkyards"
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  dateFormat = "2 January 2006"
+  description = "rifkyards's blog"
+[params.author]
+  name = "rifkyards"
+  image = "img/tanuki.jpg"
+  headline = "♾️ DevOps | ☁︎ Tukang Awan | 🌐 Open Source"
+  links = [
+    { linkedin = "https://www.linkedin.com/in/rifkyardiansyah/" },
+    { github = "https://github.com/rifkyards" },
+    { builder-center = "https://builder.aws.com/community/@rifky?tab=badges" },
+  ]

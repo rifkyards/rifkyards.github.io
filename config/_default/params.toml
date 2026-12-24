@@ -1,0 +1,29 @@
+colorScheme = "rifky"
+defaultAppearance = "dark"
+autoSwitchAppearance = false
+enableSearch = true
+enableCodeCopy = true
+mainSections = ["blogs"]
+[header]
+  layout = "fixed"
+[homepage]
+  layout = "custom"
+  showRecent = false
+  showRecentItems = 6
+  showMoreLink = true
+  showMoreLinkDest = "/blogs/"
+  cardView = false
+[article]
+  showHero = true
+  heroStyle = "big"
+  showTableOfContents = true
+  showBreadcrumbs = true
+  showTaxonomies = true
+  showReadingProgress = true
+  sharingLinks = ["linkedin", "x-twitter", "whatsapp", "telegram"]
+[list]
+  cardView = false
+  groupByYear = false
+  showBreadcrumbs = true
+[term]
+  cardView = false

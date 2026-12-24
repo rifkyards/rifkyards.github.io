@@ -1,0 +1,54 @@
+<canvas class="page-grid" aria-hidden="true"></canvas>
+<div class="term">
+  <div class="hero">
+    <h1 class="wordmark" aria-label="rifkyards">{{ range split "rifkyards" "" }}<span aria-hidden="true">{{ . }}</span>{{ end }}</h1>
+    <p class="tagline"><span class="sr-only">cloud &amp; security, devops &amp; open source, security consultant</span><span class="line" aria-hidden="true">cloud &amp;</span><span class="line" aria-hidden="true">security</span></p>
+    <div class="arts">
+      <figure class="art">
+<pre role="img" aria-label="ASCII portrait of Go Youn-jung">{{ partialCached "home/art/a.html" . "a" | safeHTML }}</pre>
+        <figcaption>ASCII portrait of Go Youn-jung, adapted from <a href="https://commons.wikimedia.org/wiki/File:210604_%EA%B3%A0%EC%9C%A4%EC%A0%95_(4).jpg">a photo</a> by Marie Claire Korea, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></figcaption>
+      </figure>
+      <div class="art-nav" hidden>
+        {{ range slice "decode" "rain" "glitch" }}<button type="button" data-fx="{{ . }}">[{{ . }}]</button>{{ end }}<button type="button" class="art-toggle">[pause]</button>
+      </div>
+    </div>
+    <nav class="hero-nav" aria-label="Main">
+      {{ range site.Menus.main }}<a href="{{ .URL }}">{{ lower .Name }}</a>{{ end }}
+      <button type="button" class="open-search" hidden>search</button>
+      <div class="modes" role="group" aria-label="Color mode" hidden>
+        <button type="button" data-mode="light" aria-label="Light">lgt</button><button type="button" data-mode="dark" aria-label="Dark">drk</button><button type="button" data-mode="sys" aria-label="System">sys</button>
+      </div>
+    </nav>
+  </div>
+
+  <p class="cmd"><b>rifkyards@blog:~$</b> cat links.txt</p>
+  <p class="out">{{ range site.Params.Author.links }}{{ range $name, $url := . }}<a class="lnk" href="{{ $url }}" target="_blank" rel="me noopener">{{ $name }}</a>{{ end }}{{ end }}</p>
+
+  <h2 class="cmd text-base font-normal"><b>rifkyards@blog:~$</b> ls -t blogs/ | head -n {{ site.Params.homepage.showRecentItems }}</h2>
+  {{ range first site.Params.homepage.showRecentItems (where site.RegularPages "Section" "blogs").ByDate.Reverse }}
+    {{ partial "article-link/simple.html" . }}
+  {{ end }}
+  <p class="cmd"><b>rifkyards@blog:~$</b> <a class="lnk" href="{{ "blogs/" | relURL }}">cd blogs/</a><span class="cursor" aria-hidden="true"></span></p>
+</div>
+{{/* Menu buttons work with or without the motion script. */}}
+<script>
+  (() => {
+    const root = document.documentElement, modes = [...document.querySelectorAll("[data-mode]")];
+    const mark = () => {
+      const now = localStorage.getItem("appearance") || root.dataset.defaultAppearance;
+      modes.forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === now));
+    };
+    modes.forEach((b) => b.addEventListener("click", () => {
+      const m = b.dataset.mode;
+      localStorage.setItem("appearance", m);
+      root.classList.toggle("dark", m === "dark" || (m === "sys" && matchMedia("(prefers-color-scheme: dark)").matches));
+      mark();
+    }));
+    mark();
+    document.querySelector(".modes").hidden = false;
+    const search = document.querySelector(".open-search");
+    search.hidden = false;
+    search.addEventListener("click", () => document.getElementById("search-button").click());
+  })();
+</script>
+{{ with resources.Get "js/landing.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}

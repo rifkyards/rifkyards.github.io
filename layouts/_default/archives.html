@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1 class="mt-5 text-4xl font-extrabold">{{ .Title }}</h1>
+<section class="prose dark:prose-invert max-w-prose">
+{{ range (where site.RegularPages "Section" "blogs").GroupByDate "2006" }}
+<h2>{{ .Key }}</h2>
+<ul>{{ range .Pages }}<li>{{ .Date.Format "2 Jan" }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+{{ end }}
+</section>
+{{ end }}

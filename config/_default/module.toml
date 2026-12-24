@@ -1,0 +1,15 @@
+[[mounts]]
+  source = "content"
+  target = "content"
+[[mounts]]
+  source = "content/media"
+  target = "assets/media"
+[[mounts]]
+  source = "assets"
+  target = "assets"
+[[mounts]]
+  source = "layouts"
+  target = "layouts"
+[[mounts]]
+  source = "static"
+  target = "static"

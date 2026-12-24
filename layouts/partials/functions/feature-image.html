@@ -1,0 +1,4 @@
+{{/* Use the existing PaperMod cover.image, so posts need no edits. */}}
+{{ $img := .Params.featureimage }}
+{{ if not $img }}{{ with .Params.cover }}{{ $img = .image }}{{ end }}{{ end }}
+{{ return $img }}

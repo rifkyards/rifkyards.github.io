@@ -1,0 +1,11 @@
+{{/* Adds a "sys" choice to the theme's own light/dark setting. */}}
+<script>
+  (() => {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => {
+      if (localStorage.getItem("appearance") === "sys") document.documentElement.classList.toggle("dark", mq.matches);
+    };
+    apply();
+    mq.addEventListener("change", apply);
+  })();
+</script>

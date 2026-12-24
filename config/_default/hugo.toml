@@ -1,0 +1,15 @@
+theme = "blowfish"
+baseURL = "https://rifkyards.github.io/"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+enableEmoji = true
+enableInlineShortcodes = true
+summaryLength = 0
+[pagination]
+  pagerSize = 10
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

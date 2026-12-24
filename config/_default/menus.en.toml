@@ -1,0 +1,12 @@
+[[main]]
+  name = "Blogs"
+  pageRef = "blogs"
+  weight = 10
+[[main]]
+  name = "Archive"
+  pageRef = "archives"
+  weight = 20
+[[main]]
+  name = "Tags"
+  pageRef = "tags"
+  weight = 30

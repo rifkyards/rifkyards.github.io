@@ -1,0 +1,8 @@
+{{/* Text-only post row: date, name, tags. */}}
+<article class="post-row">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <a class="name" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{ with .GetTerms "tags" }}
+    <div class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>
+  {{ end }}
+</article>
