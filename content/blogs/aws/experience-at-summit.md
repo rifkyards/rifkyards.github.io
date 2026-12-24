@@ -3,7 +3,7 @@ cover:
     image: '/media/images/aws/aws-summit-jakarta-2026/header.jpeg'
     alt: "AWS Summit Jakarta 2026"
 date: '2026-12-24T00:00:00Z'
-title: 'AWS Summit Jakarta 2026: The SOAR Session That Hooked Me'
+title: 'My Experience at AWS Summit Jakarta 2026'
 tags: ["AWS", "Security", "SOAR", "GuardDuty", "Incident Response", "AI Agents", "Event"]
 category: ["AWS"]
 ShowToc: true
