@@ -239,7 +239,7 @@ neutron:/# systemctl restart neutron-server
 ```
 /# lxc-attach <Keystone Container>
 keystone:/# apt install nano
-keystone:/# nano /etc/keystone/keystone. conf
+keystone:/# nano /etc/keystone/keystone.conf
 
 # Modify this group configs
 [oslo_messaging_notifications]

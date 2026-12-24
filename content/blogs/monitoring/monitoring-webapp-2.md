@@ -18,15 +18,14 @@ Note : Lakukan langkah dibawah ini di monitoring node.
 ```
 ~$ sudo su -
 ~# cd /opt
-/opt# wget
-https://github.com/prometheus/prometheus/releases/download/v2.48.1/prometheus-2.48.1.linux-amd64.tar.gz
+/opt# wget https://github.com/prometheus/prometheus/releases/download/v2.48.1/prometheus-2.48.1.linux-amd64.tar.gz
 /opt# tar xvfz prometheus-2.48.1.linux-amd64.tar.gz
 ```
 
 * Menambahkan file konfigurasi untuk Prometheus.
 ```
-/opt# cd prometheus-2.48.1. linux-amd64
-/opt/prometheus-2.48.1. linux-amd64# vim config.yml
+/opt# cd prometheus-2.48.1.linux-amd64
+/opt/prometheus-2.48.1.linux-amd64# vim config.yml
 ```
 ```
 ---
@@ -115,7 +114,7 @@ $2y$12$<saltAndHash>
 
 * Menambahkan konfigurasi untuk web agar SSL dan basic authentication diterapkan.
 ```
-/opt/prometheus-2.48.1. linux-amd64# vim web.yml
+/opt/prometheus-2.48.1.linux-amd64# vim web.yml
 basic_auth_users:
 rifkyards: $2y$12$<saltAndHash>
 tls_server_config:

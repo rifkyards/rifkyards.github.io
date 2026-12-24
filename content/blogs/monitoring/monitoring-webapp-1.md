@@ -178,7 +178,7 @@ Note : Lakukan langkah dibawah ini di monitoring node.
 ```
 # Add this line below
 [defaults]
-inventory =. /inventory
+inventory = ./inventory
 remote_user=student
 ```
 
@@ -285,7 +285,7 @@ Note : Lakukan langkah dibawah ini di monitoring node.
 ```
 # Add this line below
 [defaults]
-inventory =. /inventory
+inventory = ./inventory
 remote_user=student
 ```
 
@@ -435,7 +435,7 @@ Note : Lakukan langkah dibawah ini di monitoring node.
 ```
 # Add this line below
 [defaults]
-inventory =. /inventory
+inventory = ./inventory
 remote_user=student
 ```
 
